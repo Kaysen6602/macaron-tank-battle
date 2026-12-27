@@ -196,7 +196,8 @@
       'gameover-highscore', 'gameover-newbest', 'btn-retry', 'btn-gameover-home',
       'modal-stages', 'stages-grid', 'toggle-unlock-all', 'btn-close-stages',
       'modal-ios', 'btn-close-ios',
-      'dpad', 'dpad-up', 'dpad-down', 'dpad-left', 'dpad-right', 'btn-fire'
+      'dpad', 'dpad-up', 'dpad-down', 'dpad-left', 'dpad-right',
+      'joystick-knob', 'joystick-glow', 'btn-fire'
     ];
     for (var i = 0; i < ids.length; i++) {
       dom[ids[i]] = document.getElementById(ids[i]);
@@ -379,7 +380,7 @@
     dpadPointerId = null;
     fireTouchId = null;
     firePointerId = null;
-    updateDpadHighlight(null);
+    resetJoystick();
     if (dom['btn-fire']) dom['btn-fire'].classList.remove('pressed');
   }
 
@@ -1628,18 +1629,90 @@
     }
   }
 
-  function computeDpadDir(clientX, clientY) {
-    var rect = dom['dpad'].getBoundingClientRect();
+  function setJoystickVisual(kx, ky, dir, dragging) {
+    var knob = dom['joystick-knob'];
+    var glow = dom['joystick-glow'];
+    if (knob) {
+      if (dragging) knob.classList.add('dragging');
+      else knob.classList.remove('dragging');
+      knob.style.transform = 'translate3d(' + kx.toFixed(1) + 'px, ' + ky.toFixed(1) + 'px, 0)';
+    }
+    if (glow) {
+      if (dir) {
+        var deg = dir === 'up' ? 0 : (dir === 'right' ? 90 : (dir === 'down' ? 180 : 270));
+        glow.style.opacity = '1';
+        glow.style.transform = 'rotate(' + deg + 'deg)';
+      } else {
+        glow.style.opacity = '0';
+      }
+    }
+    updateDpadHighlight(dir);
+  }
+
+  function resetJoystick() {
+    touchDir = null;
+    setJoystickVisual(0, 0, null, false);
+  }
+
+  function updateJoystickFromPoint(clientX, clientY) {
+    var pad = dom['dpad'];
+    if (!pad) return null;
+    var rect = pad.getBoundingClientRect();
     var cx = rect.left + rect.width / 2;
     var cy = rect.top + rect.height / 2;
     var dx = clientX - cx;
     var dy = clientY - cy;
     var dist = Math.hypot(dx, dy);
-    if (dist < 10) return null;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      return dx > 0 ? 'right' : 'left';
+    var maxR = rect.width * 0.30;
+
+    var scale = dist > maxR && dist > 0 ? maxR / dist : 1;
+    var kx = dx * scale;
+    var ky = dy * scale;
+
+    var deadzone = 10;
+    var nextDir = null;
+    if (dist >= deadzone) {
+      var ax = Math.abs(dx);
+      var ay = Math.abs(dy);
+      // Slight hysteresis prevents flickering when circling smoothly across 45° corners
+      if (touchDir === 'left' || touchDir === 'right') {
+        nextDir = ay > ax * 1.15 ? (dy > 0 ? 'down' : 'up') : (dx > 0 ? 'right' : 'left');
+      } else if (touchDir === 'up' || touchDir === 'down') {
+        nextDir = ax > ay * 1.15 ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+      } else {
+        nextDir = ax >= ay ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+      }
     }
-    return dy > 0 ? 'down' : 'up';
+
+    touchDir = nextDir;
+    var knob = dom['joystick-knob'];
+    var glow = dom['joystick-glow'];
+    if (knob) {
+      knob.classList.add('dragging');
+      knob.style.transform = 'translate3d(' + kx.toFixed(1) + 'px, ' + ky.toFixed(1) + 'px, 0)';
+    }
+    if (glow) {
+      if (dist >= deadzone) {
+        var angleDeg = (Math.atan2(dy, dx) * 180 / Math.PI) + 90;
+        glow.style.opacity = '1';
+        glow.style.transform = 'rotate(' + angleDeg.toFixed(1) + 'deg)';
+      } else {
+        glow.style.opacity = '0';
+      }
+    }
+    updateDpadHighlight(touchDir);
+    return touchDir;
+  }
+
+  function nudgeJoystickForKey(dir) {
+    if (!dir) {
+      setJoystickVisual(0, 0, null, false);
+      return;
+    }
+    var r = 24;
+    var kx = dir === 'right' ? r : (dir === 'left' ? -r : 0);
+    var ky = dir === 'down' ? r : (dir === 'up' ? -r : 0);
+    setJoystickVisual(kx, ky, dir, false);
   }
 
   function bindControls() {
@@ -1652,7 +1725,7 @@
     document.addEventListener('pointerdown', unlockOnce, { passive: true });
     document.addEventListener('keydown', unlockOnce, { passive: true });
 
-    // Multi-touch D-pad (Touch Events for iOS Safari precision)
+    // Multi-touch Circular Sliding Joystick (Touch Events for iOS Safari precision)
     if (dpad) {
       dpad.addEventListener('touchstart', function (e) {
         e.preventDefault();
@@ -1660,8 +1733,7 @@
         if (dpadTouchId !== null) return;
         var t = e.changedTouches[0];
         dpadTouchId = t.identifier;
-        touchDir = computeDpadDir(t.clientX, t.clientY);
-        updateDpadHighlight(touchDir);
+        updateJoystickFromPoint(t.clientX, t.clientY);
       }, { passive: false });
 
       dpad.addEventListener('touchmove', function (e) {
@@ -1670,8 +1742,7 @@
         for (var i = 0; i < e.changedTouches.length; i++) {
           var t = e.changedTouches[i];
           if (t.identifier === dpadTouchId) {
-            touchDir = computeDpadDir(t.clientX, t.clientY);
-            updateDpadHighlight(touchDir);
+            updateJoystickFromPoint(t.clientX, t.clientY);
             break;
           }
         }
@@ -1681,8 +1752,7 @@
         for (var i = 0; i < e.changedTouches.length; i++) {
           if (e.changedTouches[i].identifier === dpadTouchId) {
             dpadTouchId = null;
-            touchDir = null;
-            updateDpadHighlight(null);
+            resetJoystick();
             break;
           }
         }
@@ -1696,19 +1766,16 @@
         e.preventDefault();
         dpadPointerId = e.pointerId;
         if (dpad.setPointerCapture) dpad.setPointerCapture(e.pointerId);
-        touchDir = computeDpadDir(e.clientX, e.clientY);
-        updateDpadHighlight(touchDir);
+        updateJoystickFromPoint(e.clientX, e.clientY);
       });
       dpad.addEventListener('pointermove', function (e) {
         if (e.pointerType === 'touch' || dpadPointerId !== e.pointerId) return;
-        touchDir = computeDpadDir(e.clientX, e.clientY);
-        updateDpadHighlight(touchDir);
+        updateJoystickFromPoint(e.clientX, e.clientY);
       });
       var endDpadPointer = function (e) {
         if (e.pointerType === 'touch' || dpadPointerId !== e.pointerId) return;
         dpadPointerId = null;
-        touchDir = null;
-        updateDpadHighlight(null);
+        resetJoystick();
       };
       dpad.addEventListener('pointerup', endDpadPointer);
       dpad.addEventListener('pointercancel', endDpadPointer);
@@ -1774,7 +1841,7 @@
         if (!keysHeld[dir]) {
           keysHeld[dir] = true;
           dirStack.push(dir);
-          updateDpadHighlight(dir);
+          nudgeJoystickForKey(dir);
         }
       } else if (e.code === 'Space' || e.code === 'KeyJ' || e.code === 'KeyZ') {
         if (state.status === 'playing') {
@@ -1805,7 +1872,7 @@
         var dir = keyMap[e.code];
         delete keysHeld[dir];
         dirStack = dirStack.filter(function (d) { return d !== dir; });
-        updateDpadHighlight(getActiveMoveDir());
+        nudgeJoystickForKey(getActiveMoveDir());
       } else if (e.code === 'Space' || e.code === 'KeyJ' || e.code === 'KeyZ') {
         fireHeld = false;
         if (fireBtn) fireBtn.classList.remove('pressed');

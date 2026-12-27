@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <main class="console-shell" aria-label="马卡龙坦克大战掌机">
@@ -81,7 +81,62 @@
       <div id="screen-victory" class="overlay victory-overlay">
         <div id="victory-confetti" class="confetti-layer"></div>
         <div class="victory-content">
-          <div class="victory-trophy">🏆🧁</div>
+          <div class="dragon-stage" aria-hidden="true">
+            <svg class="dragon-svg dragon-win" viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg">
+              <!-- Twinkling victory stars -->
+              <g class="dragon-sparkle-1">
+                <path d="M22 26 L25 33 L32 35 L25 37 L22 44 L19 37 L12 35 L19 33 Z" fill="#ffd166" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+              </g>
+              <g class="dragon-sparkle-2">
+                <path d="M118 22 L120.5 28 L126.5 30 L120.5 32 L118 38 L115.5 32 L109.5 30 L115.5 28 Z" fill="#ff8fab" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+              </g>
+              <!-- Wagging tail -->
+              <g class="dragon-tail">
+                <path d="M96 86 Q116 86 122 68 Q115 74 106 72 Q102 80 94 78 Z" fill="#ff8fab" stroke="#5e4352" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="122" cy="68" r="4" fill="#ffd166" stroke="#5e4352" stroke-width="2"/>
+              </g>
+              <!-- Mint flapping wings -->
+              <g class="dragon-wing-l">
+                <path d="M46 66 Q24 50 18 68 Q28 70 30 78 Q38 74 44 78 Z" fill="#b8f2e6" stroke="#5e4352" stroke-width="2.5" stroke-linejoin="round"/>
+              </g>
+              <g class="dragon-wing-r">
+                <path d="M94 66 Q116 50 122 68 Q112 70 110 78 Q102 74 96 78 Z" fill="#b8f2e6" stroke="#5e4352" stroke-width="2.5" stroke-linejoin="round"/>
+              </g>
+              <!-- Body -->
+              <ellipse cx="70" cy="82" rx="28" ry="26" fill="#ff8fab" stroke="#5e4352" stroke-width="2.8"/>
+              <!-- Cream ribbed belly -->
+              <ellipse cx="70" cy="86" rx="16" ry="18" fill="#fff3d6"/>
+              <path d="M58 80 Q70 84 82 80 M56 88 Q70 92 84 88 M59 95 Q70 99 81 95" fill="none" stroke="#f2cf9e" stroke-width="2" stroke-linecap="round"/>
+              <!-- Feet -->
+              <ellipse cx="55" cy="107" rx="9" ry="6" fill="#ff8fab" stroke="#5e4352" stroke-width="2.4"/>
+              <ellipse cx="85" cy="107" rx="9" ry="6" fill="#ff8fab" stroke="#5e4352" stroke-width="2.4"/>
+              <!-- Raised cheering arms -->
+              <g class="dragon-arm-l">
+                <path d="M47 74 Q34 62 38 50" fill="none" stroke="#5e4352" stroke-width="9" stroke-linecap="round"/>
+                <path d="M47 74 Q34 62 38 50" fill="none" stroke="#ff8fab" stroke-width="4.8" stroke-linecap="round"/>
+              </g>
+              <g class="dragon-arm-r">
+                <path d="M93 74 Q106 62 102 50" fill="none" stroke="#5e4352" stroke-width="9" stroke-linecap="round"/>
+                <path d="M93 74 Q106 62 102 50" fill="none" stroke="#ff8fab" stroke-width="4.8" stroke-linecap="round"/>
+              </g>
+              <!-- Head -->
+              <circle cx="70" cy="48" r="26" fill="#ff8fab" stroke="#5e4352" stroke-width="2.8"/>
+              <!-- Cute horns -->
+              <path d="M50 30 L42 12 L58 24 Z" fill="#ffd166" stroke="#5e4352" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M90 30 L98 12 L82 24 Z" fill="#ffd166" stroke="#5e4352" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Tiny golden crown -->
+              <path d="M58 24 L61 10 L70 18 L79 10 L82 24 Z" fill="#ffe169" stroke="#5e4352" stroke-width="2.2" stroke-linejoin="round"/>
+              <!-- Happy smiling arched eyes -->
+              <path d="M54 46 Q60 39 66 46" fill="none" stroke="#5e4352" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M74 46 Q80 39 86 46" fill="none" stroke="#5e4352" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Rosy cheeks -->
+              <ellipse cx="52" cy="54" rx="5.5" ry="3.5" fill="#ff5d8f" opacity="0.55"/>
+              <ellipse cx="88" cy="54" rx="5.5" ry="3.5" fill="#ff5d8f" opacity="0.55"/>
+              <!-- Cheerful open smile -->
+              <path d="M62 54 Q70 65 78 54 Z" fill="#ff5d8f" stroke="#5e4352" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M65 59 Q70 62 75 59" fill="#ffb3c6"/>
+            </svg>
+          </div>
           <h2 class="victory-headline">马卡龙又赢了！</h2>
           <div id="victory-subtitle" class="victory-subtitle">第 1 关 通关！</div>
           <div class="tally-card">
@@ -115,7 +170,68 @@
       <!-- Game Over Overlay -->
       <div id="screen-gameover" class="overlay">
         <div class="panel-card">
-          <div class="gameover-icon">🧁💪</div>
+          <div class="dragon-stage" aria-hidden="true">
+            <svg class="dragon-svg dragon-lose" viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg">
+              <!-- Determination mini flame -->
+              <g class="dragon-flame">
+                <path d="M112 42 Q122 28 116 18 Q112 24 108 20 Q100 32 112 42 Z" fill="#ff9f68" stroke="#5e4352" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M112 38 Q117 31 113 26 Q108 31 112 38 Z" fill="#fff3b0"/>
+              </g>
+              <!-- Wagging tail -->
+              <g class="dragon-tail">
+                <path d="M96 86 Q116 86 122 68 Q115 74 106 72 Q102 80 94 78 Z" fill="#ff8fab" stroke="#5e4352" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="122" cy="68" r="4" fill="#b8f2e6" stroke="#5e4352" stroke-width="2"/>
+              </g>
+              <!-- Mint fluttering wings -->
+              <g class="dragon-wing-l">
+                <path d="M46 66 Q24 50 18 68 Q28 70 30 78 Q38 74 44 78 Z" fill="#dcd3ff" stroke="#5e4352" stroke-width="2.5" stroke-linejoin="round"/>
+              </g>
+              <g class="dragon-wing-r">
+                <path d="M94 66 Q116 50 122 68 Q112 70 110 78 Q102 74 96 78 Z" fill="#dcd3ff" stroke="#5e4352" stroke-width="2.5" stroke-linejoin="round"/>
+              </g>
+              <!-- Body -->
+              <ellipse cx="70" cy="82" rx="28" ry="26" fill="#ff8fab" stroke="#5e4352" stroke-width="2.8"/>
+              <!-- Cream ribbed belly -->
+              <ellipse cx="70" cy="86" rx="16" ry="18" fill="#fff3d6"/>
+              <path d="M58 80 Q70 84 82 80 M56 88 Q70 92 84 88 M59 95 Q70 99 81 95" fill="none" stroke="#f2cf9e" stroke-width="2" stroke-linecap="round"/>
+              <!-- Feet -->
+              <ellipse cx="55" cy="107" rx="9" ry="6" fill="#ff8fab" stroke="#5e4352" stroke-width="2.4"/>
+              <ellipse cx="85" cy="107" rx="9" ry="6" fill="#ff8fab" stroke="#5e4352" stroke-width="2.4"/>
+              <!-- Pumping fists -->
+              <g class="dragon-arm-l">
+                <path d="M46 76 Q32 72 34 58" fill="none" stroke="#5e4352" stroke-width="9" stroke-linecap="round"/>
+                <path d="M46 76 Q32 72 34 58" fill="none" stroke="#ff8fab" stroke-width="4.8" stroke-linecap="round"/>
+                <circle cx="34" cy="56" r="5" fill="#fff3d6" stroke="#5e4352" stroke-width="2"/>
+              </g>
+              <g class="dragon-arm-r">
+                <path d="M94 76 Q108 72 106 58" fill="none" stroke="#5e4352" stroke-width="9" stroke-linecap="round"/>
+                <path d="M94 76 Q108 72 106 58" fill="none" stroke="#ff8fab" stroke-width="4.8" stroke-linecap="round"/>
+                <circle cx="106" cy="56" r="5" fill="#fff3d6" stroke="#5e4352" stroke-width="2"/>
+              </g>
+              <!-- Head -->
+              <circle cx="70" cy="48" r="26" fill="#ff8fab" stroke="#5e4352" stroke-width="2.8"/>
+              <!-- Cute horns -->
+              <path d="M50 30 L42 12 L58 24 Z" fill="#ffd166" stroke="#5e4352" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M90 30 L98 12 L82 24 Z" fill="#ffd166" stroke="#5e4352" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Cheering headband & fluttering ribbon -->
+              <path d="M45 36 Q70 28 95 36 L94 42 Q70 34 46 42 Z" fill="#b8f2e6" stroke="#5e4352" stroke-width="2.2" stroke-linejoin="round"/>
+              <g class="dragon-ribbon">
+                <path d="M45 39 L28 33 L32 41 L26 46 Z" fill="#b8f2e6" stroke="#5e4352" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+              <!-- Shiny determined eyes -->
+              <circle cx="60" cy="49" r="4.5" fill="#5e4352"/>
+              <circle cx="80" cy="49" r="4.5" fill="#5e4352"/>
+              <circle cx="58.5" cy="47.5" r="1.8" fill="#ffffff"/>
+              <circle cx="78.5" cy="47.5" r="1.8" fill="#ffffff"/>
+              <!-- Little determined brows -->
+              <path d="M54 42 L63 45 M86 42 L77 45" stroke="#5e4352" stroke-width="2.3" stroke-linecap="round"/>
+              <!-- Rosy cheeks -->
+              <ellipse cx="52" cy="56" rx="5.5" ry="3.5" fill="#ff5d8f" opacity="0.55"/>
+              <ellipse cx="88" cy="56" rx="5.5" ry="3.5" fill="#ff5d8f" opacity="0.55"/>
+              <!-- Cute encouraging smile -->
+              <path d="M64 58 Q70 63 76 58" fill="none" stroke="#5e4352" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
           <h2 class="panel-title gameover-headline">马卡龙继续加油！</h2>
           <p id="gameover-reason" class="panel-sub">生命耗尽</p>
           <div class="score-box">
@@ -131,12 +247,16 @@
 
     <!-- Bottom Handheld Controls -->
     <footer class="controls-deck" aria-label="游戏手柄">
-      <div id="dpad" class="dpad" role="application" aria-label="方向键">
-        <div id="dpad-up" class="dpad-btn dpad-up">▲</div>
-        <div id="dpad-down" class="dpad-btn dpad-down">▼</div>
-        <div id="dpad-left" class="dpad-btn dpad-left">◀</div>
-        <div id="dpad-right" class="dpad-btn dpad-right">▶</div>
-        <div class="dpad-center"></div>
+      <div id="dpad" class="joystick-pad" role="application" aria-label="圆形滑动摇杆">
+        <div class="joystick-ring"></div>
+        <div id="joystick-glow" class="joystick-glow"></div>
+        <span id="dpad-up" class="joy-mark joy-up">▲</span>
+        <span id="dpad-down" class="joy-mark joy-down">▼</span>
+        <span id="dpad-left" class="joy-mark joy-left">◀</span>
+        <span id="dpad-right" class="joy-mark joy-right">▶</span>
+        <div id="joystick-knob" class="joystick-knob">
+          <div class="joystick-knob-inner"></div>
+        </div>
       </div>
 
       <div class="fire-area">
@@ -144,7 +264,7 @@
           开火
           <small>FIRE</small>
         </button>
-        <div class="control-hint">长按连发 · 滑动换向</div>
+        <div class="control-hint">划圈转向 · 长按连发</div>
       </div>
     </footer>
   </main>
@@ -190,6 +310,6 @@
 
   <script src="audio.js?v=4"></script>
   <script src="levels.js"></script>
-  <script src="game.js?v=4"></script>
+  <script src="game.js?v=5"></script>
 </body>
 </html>
