@@ -1153,6 +1153,7 @@ body {
 
 /* Mode Switch Pill under Fire Button */
 .mode-switch-pill {
+  margin-top: auto;
   border: 1.5px solid #ffffff;
   border-radius: 999px;
   background: var(--pink-soft);
@@ -1198,10 +1199,13 @@ body {
 
 /* Right Fire Area */
 .fire-area {
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  justify-content: flex-start;
+  padding: 12px 0 2px;
+  gap: 14px;
 }
 
 .fire-btn {
@@ -1371,6 +1375,7 @@ body {
   .joy-mark { font-size: 14px; }
   .joystick-pad.mode-dpad .joy-mark { font-size: 20px; }
   .mode-switch-pill { font-size: 10px; padding: 3px 8px; }
+  .fire-area { padding: 4px 0 2px; gap: 10px; }
   .fire-btn { width: 96px; height: 96px; font-size: 18px; }
   .control-hint { display: none; }
 }
