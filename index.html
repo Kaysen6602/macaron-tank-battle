@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <main class="console-shell" aria-label="马卡龙坦克大战掌机">
@@ -115,7 +115,8 @@
       <!-- Game Over Overlay -->
       <div id="screen-gameover" class="overlay">
         <div class="panel-card">
-          <h2 class="panel-title">惜败啦</h2>
+          <div class="gameover-icon">🧁💪</div>
+          <h2 class="panel-title gameover-headline">马卡龙继续加油！</h2>
           <p id="gameover-reason" class="panel-sub">生命耗尽</p>
           <div class="score-box">
             <div>本局得分<strong id="gameover-score">0</strong></div>
@@ -187,8 +188,8 @@
     </div>
   </div>
 
-  <script src="audio.js"></script>
+  <script src="audio.js?v=4"></script>
   <script src="levels.js"></script>
-  <script src="game.js?v=3"></script>
+  <script src="game.js?v=4"></script>
 </body>
 </html>

@@ -872,12 +872,41 @@
     return hitAny;
   }
 
+  function triggerVibration(kind) {
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        if (kind === 'win') navigator.vibrate([70, 45, 70, 45, 160]);
+        else if (kind === 'lose') navigator.vibrate([180, 65, 240]);
+        else if (kind === 'hit') navigator.vibrate(25);
+      }
+    } catch (e) {
+      // ignore vibration API errors
+    }
+
+    if (kind !== 'win' && kind !== 'lose') return;
+    try {
+      var shell = document.querySelector ? document.querySelector('.console-shell') : null;
+      if (!shell || !shell.classList) return;
+      var cls = kind === 'win' ? 'shake-win' : 'shake-lose';
+      shell.classList.remove('shake-win');
+      shell.classList.remove('shake-lose');
+      void shell.offsetWidth;
+      shell.classList.add(cls);
+      setTimeout(function () {
+        if (shell && shell.classList) shell.classList.remove(cls);
+      }, 680);
+    } catch (e) {
+      // ignore
+    }
+  }
+
   function triggerGameOver(reason) {
     if (state.status === 'gameover') return;
     state.gameOverReason = reason;
     state.status = 'gameover';
     clearActiveInputs();
     AudioFX.gameOver();
+    triggerVibration('lose');
 
     if (dom['gameover-reason']) dom['gameover-reason'].textContent = reason;
     if (dom['gameover-score']) dom['gameover-score'].textContent = String(state.score);
@@ -1045,6 +1074,7 @@
     state.status = 'victory';
     clearActiveInputs();
     AudioFX.victoryFanfare();
+    triggerVibration('win');
 
     var bonus = state.stage * 200;
     addScore(bonus, null, null, false);
@@ -1961,6 +1991,10 @@
       state.status = 'playing';
       state.baseAlive = true;
       openVictoryScreen();
+    },
+    debugTriggerGameOver: function (reason) {
+      state.status = 'playing';
+      triggerGameOver(reason || '生命耗尽');
     }
   };
 

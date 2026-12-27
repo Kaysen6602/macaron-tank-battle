@@ -225,6 +225,10 @@
         delay: melody[i].t
       });
     }
+    // Tactile low-frequency celebration thumps (reinforces vibration feel on iPhone speakers)
+    playTone({ type: 'sine', freq: 105, endFreq: 72, duration: 0.12, volume: 0.12, delay: 0.00 });
+    playTone({ type: 'sine', freq: 105, endFreq: 72, duration: 0.12, volume: 0.12, delay: 0.33 });
+    playTone({ type: 'sine', freq: 112, endFreq: 68, duration: 0.22, volume: 0.14, delay: 0.67 });
   }
 
   function gameOver() {
@@ -244,6 +248,9 @@
         delay: notes[i].t
       });
     }
+    // Tactile low-frequency rumble pulses synchronized with defeat screen shake
+    playTone({ type: 'sine', freq: 75, endFreq: 40, duration: 0.20, volume: 0.16, delay: 0.00 });
+    playTone({ type: 'sine', freq: 75, endFreq: 40, duration: 0.28, volume: 0.16, delay: 0.24 });
   }
 
   function click() {
