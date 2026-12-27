@@ -1434,7 +1434,7 @@
     ctx.restore();
   }
 
-  function drawTank(x, y, dirKey, hullColor, trimColor, turretColor, treadPhase, recoil, shieldTimer, tier, isBonus, hp, maxHp) {
+  function drawTank(x, y, dirKey, hullColor, trimColor, turretColor, treadPhase, recoil, shieldTimer, tier, isBonus, hp, maxHp, isPlayer) {
     var angle = DIRS[dirKey].angle;
     ctx.save();
     ctx.translate(Math.round(x), Math.round(y));
@@ -1497,6 +1497,107 @@
     }
 
     ctx.restore();
+
+    // Cute Macaron baby dragon driving the player tank (stays upright while tank rotates)
+    if (isPlayer) {
+      var lookX = DIRS[dirKey].dx * 1.1;
+      var lookY = DIRS[dirKey].dy * 0.9;
+      var wingFlap = Math.sin(state.time * 10) * 1.2;
+
+      // Mint wings peeking out from turret sides
+      ctx.fillStyle = '#b8f2e6';
+      ctx.strokeStyle = '#4a3540';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-6, 1);
+      ctx.quadraticCurveTo(-13, -3 + wingFlap, -12, 3 + wingFlap);
+      ctx.quadraticCurveTo(-9, 5 + wingFlap * 0.5, -6, 3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(6, 1);
+      ctx.quadraticCurveTo(13, -3 + wingFlap, 12, 3 + wingFlap);
+      ctx.quadraticCurveTo(9, 5 + wingFlap * 0.5, 6, 3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Cream-white hatch rim
+      ctx.fillStyle = '#fff9f5';
+      ctx.strokeStyle = '#4a3540';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(0, 1, 7.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Lemon-gold horns
+      ctx.fillStyle = '#ffd166';
+      ctx.beginPath();
+      ctx.moveTo(-4, -4);
+      ctx.lineTo(-6.8, -9.5);
+      ctx.lineTo(-1.5, -5.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(4, -4);
+      ctx.lineTo(6.8, -9.5);
+      ctx.lineTo(1.5, -5.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Chubby strawberry-pink dragon head
+      ctx.fillStyle = '#ff8fab';
+      ctx.beginPath();
+      ctx.arc(0, -0.5, 6.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Tiny golden crown at max tier (tier >= 3)
+      if (tier >= 3) {
+        ctx.fillStyle = '#ffe169';
+        ctx.beginPath();
+        ctx.moveTo(-3.6, -5.6);
+        ctx.lineTo(-2.6, -9.4);
+        ctx.lineTo(0, -6.8);
+        ctx.lineTo(2.6, -9.4);
+        ctx.lineTo(3.6, -5.6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Rosy cheeks
+      ctx.fillStyle = 'rgba(255, 93, 143, 0.72)';
+      ctx.beginPath();
+      ctx.ellipse(-3.6 + lookX * 0.5, 1.3 + lookY * 0.4, 1.4, 0.9, 0, 0, Math.PI * 2);
+      ctx.ellipse(3.6 + lookX * 0.5, 1.3 + lookY * 0.4, 1.4, 0.9, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sparkly eyes following driving direction
+      ctx.fillStyle = '#3a2a33';
+      ctx.beginPath();
+      ctx.arc(-2.2 + lookX, -0.8 + lookY, 1.25, 0, Math.PI * 2);
+      ctx.arc(2.2 + lookX, -0.8 + lookY, 1.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-2.55 + lookX, -1.2 + lookY, 0.48, 0, Math.PI * 2);
+      ctx.arc(1.85 + lookX, -1.2 + lookY, 0.48, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tiny happy smile
+      ctx.strokeStyle = '#3a2a33';
+      ctx.lineWidth = 1.05;
+      ctx.beginPath();
+      ctx.arc(lookX * 0.65, 1.15 + lookY * 0.5, 1.5, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    }
 
     // Armor HP bar (only if multi-HP enemy damaged)
     if (maxHp && maxHp > 1) {
@@ -1591,7 +1692,7 @@
       drawTank(
         p.x, p.y, p.dir,
         '#ff8fab', '#e0537a', '#ffd166',
-        p.treadFrame, p.recoil, p.shieldTimer, state.playerTier, false, 1, 1
+        p.treadFrame, p.recoil, p.shieldTimer, state.playerTier, false, 1, 1, true
       );
     }
 
@@ -1605,7 +1706,7 @@
       drawTank(
         e.x, e.y, e.dir,
         hull, spec.trim, spec.turret,
-        e.treadFrame, e.recoil, 0, 0, e.isBonus, e.hp, e.maxHp
+        e.treadFrame, e.recoil, 0, 0, e.isBonus, e.hp, e.maxHp, false
       );
     }
 

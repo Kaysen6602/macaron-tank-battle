@@ -1,16 +1,16 @@
 /* 马卡龙坦克大战 — Simple Network-First Service Worker */
-var CACHE_NAME = 'macaron-tank-v8';
+var CACHE_NAME = 'macaron-tank-v9';
 var ASSETS = [
   './',
   './index.html',
   './style.css?v=8',
   './audio.js?v=4',
   './levels.js?v=6',
-  './game.js?v=7',
+  './game.js?v=9',
   './manifest.json',
-  './icons/icon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon.svg?v=9',
+  './icons/icon-192.png?v=9',
+  './icons/icon-512.png?v=9'
 ];
 
 self.addEventListener('install', function (event) {

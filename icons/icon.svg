@@ -6,34 +6,74 @@
       <stop offset="100%" stop-color="#b8f2e6"/>
     </linearGradient>
     <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ff8fab"/>
+      <stop offset="0%" stop-color="#ff9ab4"/>
       <stop offset="100%" stop-color="#ff5d8f"/>
     </linearGradient>
   </defs>
   <rect width="256" height="256" rx="56" fill="url(#bg)"/>
-  <circle cx="54" cy="52" r="14" fill="#fff3b0" opacity="0.85"/>
-  <circle cx="204" cy="64" r="10" fill="#dcd3ff" opacity="0.9"/>
-  <circle cx="198" cy="196" r="12" fill="#b8f2e6" opacity="0.9"/>
-  <circle cx="56" cy="196" r="9" fill="#ffb3c6" opacity="0.85"/>
-  <!-- Left & Right Treads -->
-  <rect x="64" y="88" width="28" height="106" rx="12" fill="#5e4352"/>
-  <rect x="164" y="88" width="28" height="106" rx="12" fill="#5e4352"/>
-  <rect x="68" y="102" width="20" height="10" rx="4" fill="#8b6b7b"/>
-  <rect x="68" y="124" width="20" height="10" rx="4" fill="#8b6b7b"/>
-  <rect x="68" y="146" width="20" height="10" rx="4" fill="#8b6b7b"/>
-  <rect x="68" y="168" width="20" height="10" rx="4" fill="#8b6b7b"/>
-  <rect x="168" y="102" width="20" height="10" rx="4" fill="#8b6b7b"/>
-  <rect x="168" y="124" width="20" height="10" rx="4" fill="#8b6b7b"/>
-  <rect x="168" y="146" width="20" height="10" rx="4" fill="#8b6b7b"/>
-  <rect x="168" y="168" width="20" height="10" rx="4" fill="#8b6b7b"/>
+  <!-- Decorative pastel bubbles & stars -->
+  <circle cx="46" cy="48" r="13" fill="#fff3b0" opacity="0.9"/>
+  <circle cx="212" cy="60" r="10" fill="#dcd3ff" opacity="0.9"/>
+  <circle cx="204" cy="204" r="12" fill="#b8f2e6" opacity="0.9"/>
+  <circle cx="50" cy="202" r="9" fill="#ffb3c6" opacity="0.9"/>
+  <path d="M206 102 L209 110 L217 112 L209 114 L206 122 L203 114 L195 112 L203 110 Z" fill="#ffd166" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M44 106 L46.5 112 L52.5 114 L46.5 116 L44 122 L41.5 116 L35.5 114 L41.5 112 Z" fill="#ff8fab" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Tank Treads -->
+  <rect x="58" y="102" width="28" height="108" rx="12" fill="#5e4352"/>
+  <rect x="170" y="102" width="28" height="108" rx="12" fill="#5e4352"/>
+  <rect x="62" y="116" width="20" height="10" rx="4" fill="#8b6b7b"/>
+  <rect x="62" y="138" width="20" height="10" rx="4" fill="#8b6b7b"/>
+  <rect x="62" y="160" width="20" height="10" rx="4" fill="#8b6b7b"/>
+  <rect x="62" y="182" width="20" height="10" rx="4" fill="#8b6b7b"/>
+  <rect x="174" y="116" width="20" height="10" rx="4" fill="#8b6b7b"/>
+  <rect x="174" y="138" width="20" height="10" rx="4" fill="#8b6b7b"/>
+  <rect x="174" y="160" width="20" height="10" rx="4" fill="#8b6b7b"/>
+  <rect x="174" y="182" width="20" height="10" rx="4" fill="#8b6b7b"/>
+
+  <!-- Cannon barrel pointing up -->
+  <rect x="118" y="28" width="20" height="72" rx="9" fill="#5e4352" stroke="#ffffff" stroke-width="5"/>
+  <!-- Muzzle star sparkle -->
+  <path d="M128 14 L132 23 L141 26 L132 29 L128 38 L124 29 L115 26 L124 23 Z" fill="#ffd166" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+
   <!-- Hull -->
-  <rect x="86" y="96" width="84" height="90" rx="22" fill="url(#hull)" stroke="#ffffff" stroke-width="6"/>
-  <!-- Cream layer -->
-  <rect x="92" y="135" width="72" height="14" rx="7" fill="#fff9f5"/>
-  <!-- Barrel -->
-  <rect x="118" y="42" width="20" height="72" rx="9" fill="#5e4352" stroke="#ffffff" stroke-width="4"/>
-  <!-- Turret -->
-  <circle cx="128" cy="142" r="30" fill="#ffd166" stroke="#ffffff" stroke-width="6"/>
-  <circle cx="118" cy="133" r="6" fill="#fff9f5"/>
-  <path d="M128 24 L132 34 L142 36 L134 42 L136 52 L128 46 L120 52 L122 42 L114 36 L124 34 Z" fill="#ff5d8f" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="80" y="112" width="96" height="94" rx="24" fill="url(#hull)" stroke="#ffffff" stroke-width="6"/>
+  <!-- Cream macaron stripe -->
+  <rect x="86" y="168" width="84" height="15" rx="7.5" fill="#fff9f5"/>
+
+  <!-- Open turret hatch rim -->
+  <circle cx="128" cy="144" r="42" fill="#ffd166" stroke="#ffffff" stroke-width="6"/>
+  <circle cx="128" cy="144" r="34" fill="#fff9f5" stroke="#5e4352" stroke-width="3.5"/>
+
+  <!-- Cute Macaron Baby Dragon sitting inside hatch -->
+  <!-- Mint wings -->
+  <path d="M90 132 Q58 108 54 134 Q68 136 72 146 Q82 140 92 146 Z" fill="#b8f2e6" stroke="#5e4352" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M166 132 Q198 108 202 134 Q188 136 184 146 Q174 140 164 146 Z" fill="#b8f2e6" stroke="#5e4352" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Dragon horns -->
+  <path d="M100 100 L86 70 L114 90 Z" fill="#ffd166" stroke="#5e4352" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M156 100 L170 70 L142 90 Z" fill="#ffd166" stroke="#5e4352" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Chubby strawberry dragon head -->
+  <circle cx="128" cy="126" r="36" fill="#ff8fab" stroke="#5e4352" stroke-width="5"/>
+
+  <!-- Tiny golden crown -->
+  <path d="M110 94 L115 72 L128 86 L141 72 L146 94 Z" fill="#ffe169" stroke="#5e4352" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Big shiny happy eyes -->
+  <circle cx="113" cy="124" r="6.8" fill="#3a2a33"/>
+  <circle cx="143" cy="124" r="6.8" fill="#3a2a33"/>
+  <circle cx="110.5" cy="121.2" r="2.7" fill="#ffffff"/>
+  <circle cx="140.5" cy="121.2" r="2.7" fill="#ffffff"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="101" cy="134" rx="7.5" ry="4.8" fill="#ff5d8f" opacity="0.65"/>
+  <ellipse cx="155" cy="134" rx="7.5" ry="4.8" fill="#ff5d8f" opacity="0.65"/>
+
+  <!-- Cheerful smile -->
+  <path d="M118 136 Q128 148 138 136" fill="none" stroke="#3a2a33" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Little dragon paws gripping the hatch rim -->
+  <ellipse cx="106" cy="161" rx="10" ry="7.5" fill="#fff3d6" stroke="#5e4352" stroke-width="3.8"/>
+  <ellipse cx="150" cy="161" rx="10" ry="7.5" fill="#fff3d6" stroke="#5e4352" stroke-width="3.8"/>
 </svg>
