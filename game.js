@@ -1605,7 +1605,7 @@
     var dx = clientX - cx;
     var dy = clientY - cy;
     var dist = Math.hypot(dx, dy);
-    if (dist < 14) return null;
+    if (dist < 10) return null;
     if (Math.abs(dx) > Math.abs(dy)) {
       return dx > 0 ? 'right' : 'left';
     }
