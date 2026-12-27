@@ -20,6 +20,7 @@
   var STORAGE_DIFF = 'macaron_tank_difficulty';
   var STORAGE_FREE = 'macaron_tank_unlock_all';
   var STORAGE_LIVES = 'macaron_tank_initial_lives';
+  var STORAGE_CONTROL = 'macaron_tank_control_mode';
 
   var DIRS = {
     up: { dx: 0, dy: -1, angle: 0 },
@@ -108,6 +109,8 @@
   var selectedDiff = readStr(STORAGE_DIFF, 'normal');
   if (!DIFFICULTIES[selectedDiff]) selectedDiff = 'normal';
   var initialLives = clampLives(readInt(STORAGE_LIVES, 3));
+  var controlMode = readStr(STORAGE_CONTROL, 'joystick');
+  if (controlMode !== 'joystick' && controlMode !== 'dpad') controlMode = 'joystick';
   var deferredInstallPrompt = null;
 
   function clampLives(val) {
@@ -209,7 +212,8 @@
       'tab-install-ios', 'tab-install-android', 'panel-install-ios',
       'panel-install-android', 'btn-android-install',
       'dpad', 'dpad-up', 'dpad-down', 'dpad-left', 'dpad-right',
-      'joystick-knob', 'joystick-glow', 'btn-fire'
+      'joystick-knob', 'joystick-glow', 'btn-fire',
+      'btn-control-mode', 'pause-mode-joystick', 'pause-mode-dpad'
     ];
     for (var i = 0; i < ids.length; i++) {
       dom[ids[i]] = document.getElementById(ids[i]);
@@ -341,6 +345,31 @@
     if (state.status === 'title') {
       state.lives = initialLives;
       updateHud();
+    }
+  }
+
+  function updateControlModeUI() {
+    var isDpad = controlMode === 'dpad';
+    if (dom['dpad']) {
+      dom['dpad'].classList.toggle('mode-joystick', !isDpad);
+      dom['dpad'].classList.toggle('mode-dpad', isDpad);
+      dom['dpad'].setAttribute('aria-label', isDpad ? '传统十字方向键' : '圆形滑动摇杆');
+    }
+    if (dom['btn-control-mode']) {
+      dom['btn-control-mode'].textContent = isDpad ? '✚ 按键 · 切摇杆' : '🕹 摇杆 · 切按键';
+    }
+    if (dom['pause-mode-joystick']) dom['pause-mode-joystick'].classList.toggle('active', !isDpad);
+    if (dom['pause-mode-dpad']) dom['pause-mode-dpad'].classList.toggle('active', isDpad);
+  }
+
+  function setControlMode(mode, silent) {
+    if (mode !== 'joystick' && mode !== 'dpad') return;
+    controlMode = mode;
+    writeStr(STORAGE_CONTROL, controlMode);
+    resetJoystick();
+    updateControlModeUI();
+    if (!silent) {
+      showToast(controlMode === 'dpad' ? '已切换：传统按键模式' : '已切换：圆形摇杆模式');
     }
   }
 
@@ -1718,13 +1747,15 @@
     var kx = dx * scale;
     var ky = dy * scale;
 
-    var deadzone = 10;
+    var deadzone = controlMode === 'dpad' ? 8 : 10;
     var nextDir = null;
     if (dist >= deadzone) {
       var ax = Math.abs(dx);
       var ay = Math.abs(dy);
-      // Slight hysteresis prevents flickering when circling smoothly across 45° corners
-      if (touchDir === 'left' || touchDir === 'right') {
+      if (controlMode === 'dpad') {
+        nextDir = ax >= ay ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+      } else if (touchDir === 'left' || touchDir === 'right') {
+        // Slight hysteresis prevents flickering when circling smoothly across 45° corners
         nextDir = ay > ax * 1.15 ? (dy > 0 ? 'down' : 'up') : (dx > 0 ? 'right' : 'left');
       } else if (touchDir === 'up' || touchDir === 'down') {
         nextDir = ax > ay * 1.15 ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
@@ -1734,19 +1765,21 @@
     }
 
     touchDir = nextDir;
-    var knob = dom['joystick-knob'];
-    var glow = dom['joystick-glow'];
-    if (knob) {
-      knob.classList.add('dragging');
-      knob.style.transform = 'translate3d(' + kx.toFixed(1) + 'px, ' + ky.toFixed(1) + 'px, 0)';
-    }
-    if (glow) {
-      if (dist >= deadzone) {
-        var angleDeg = (Math.atan2(dy, dx) * 180 / Math.PI) + 90;
-        glow.style.opacity = '1';
-        glow.style.transform = 'rotate(' + angleDeg.toFixed(1) + 'deg)';
-      } else {
-        glow.style.opacity = '0';
+    if (controlMode === 'joystick') {
+      var knob = dom['joystick-knob'];
+      var glow = dom['joystick-glow'];
+      if (knob) {
+        knob.classList.add('dragging');
+        knob.style.transform = 'translate3d(' + kx.toFixed(1) + 'px, ' + ky.toFixed(1) + 'px, 0)';
+      }
+      if (glow) {
+        if (dist >= deadzone) {
+          var angleDeg = (Math.atan2(dy, dx) * 180 / Math.PI) + 90;
+          glow.style.opacity = '1';
+          glow.style.transform = 'rotate(' + angleDeg.toFixed(1) + 'deg)';
+        } else {
+          glow.style.opacity = '0';
+        }
       }
     }
     updateDpadHighlight(touchDir);
@@ -1754,6 +1787,10 @@
   }
 
   function nudgeJoystickForKey(dir) {
+    if (controlMode !== 'joystick') {
+      updateDpadHighlight(dir);
+      return;
+    }
     if (!dir) {
       setJoystickVisual(0, 0, null, false);
       return;
@@ -2098,6 +2135,26 @@
       AudioFX.click();
       returnToTitle();
     });
+
+    if (dom['btn-control-mode']) {
+      dom['btn-control-mode'].addEventListener('click', function () {
+        AudioFX.unlock();
+        AudioFX.click();
+        setControlMode(controlMode === 'joystick' ? 'dpad' : 'joystick', false);
+      });
+    }
+    if (dom['pause-mode-joystick']) {
+      dom['pause-mode-joystick'].addEventListener('click', function () {
+        AudioFX.click();
+        setControlMode('joystick', false);
+      });
+    }
+    if (dom['pause-mode-dpad']) {
+      dom['pause-mode-dpad'].addEventListener('click', function () {
+        AudioFX.click();
+        setControlMode('dpad', false);
+      });
+    }
   }
 
   function registerSW() {
@@ -2130,6 +2187,7 @@
     updateMuteButton();
     updateDifficultyUI();
     updateLivesUI();
+    updateControlModeUI();
     updateHud();
     bindControls();
     bindUI();
@@ -2152,6 +2210,7 @@
     },
     setDifficulty: setDifficulty,
     setInitialLives: setInitialLives,
+    setControlMode: setControlMode,
     getState: function () {
       return {
         status: state.status,
@@ -2161,6 +2220,7 @@
         highScore: highScore,
         lives: state.lives,
         initialLives: initialLives,
+        controlMode: controlMode,
         playerTier: state.playerTier,
         enemiesRemaining: state.waveQueue.length + state.activeSpawns.length + state.enemies.length,
         baseAlive: state.baseAlive,

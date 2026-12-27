@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <main class="console-shell" aria-label="马卡龙坦克大战掌机">
@@ -175,6 +175,10 @@
         <div class="panel-card">
           <h2 class="panel-title">游戏暂停</h2>
           <p class="panel-sub">休息一下，马卡龙随时准备再战！</p>
+          <div class="mode-toggle-group" role="group" aria-label="操控模式">
+            <button id="pause-mode-joystick" type="button" class="mode-opt active" data-mode="joystick">🕹 摇杆模式</button>
+            <button id="pause-mode-dpad" type="button" class="mode-opt" data-mode="dpad">✚ 传统按键</button>
+          </div>
           <button id="btn-resume" type="button" class="btn-primary">继续游戏</button>
           <div class="btn-row">
             <button id="btn-restart" type="button" class="btn-secondary btn-mint">重玩本关</button>
@@ -264,13 +268,14 @@
 
     <!-- Bottom Handheld Controls -->
     <footer class="controls-deck" aria-label="游戏手柄">
-      <div id="dpad" class="joystick-pad" role="application" aria-label="圆形滑动摇杆">
+      <div id="dpad" class="joystick-pad mode-joystick" role="application" aria-label="圆形滑动摇杆">
         <div class="joystick-ring"></div>
         <div id="joystick-glow" class="joystick-glow"></div>
         <span id="dpad-up" class="joy-mark joy-up">▲</span>
         <span id="dpad-down" class="joy-mark joy-down">▼</span>
         <span id="dpad-left" class="joy-mark joy-left">◀</span>
         <span id="dpad-right" class="joy-mark joy-right">▶</span>
+        <div class="dpad-classic-center"></div>
         <div id="joystick-knob" class="joystick-knob">
           <div class="joystick-knob-inner"></div>
         </div>
@@ -281,7 +286,7 @@
           开火
           <small>FIRE</small>
         </button>
-        <div class="control-hint">划圈转向 · 长按连发</div>
+        <button id="btn-control-mode" type="button" class="mode-switch-pill" aria-label="切换操控模式">🕹 摇杆 · 切按键</button>
       </div>
     </footer>
   </main>
@@ -350,6 +355,6 @@
 
   <script src="audio.js?v=4"></script>
   <script src="levels.js?v=6"></script>
-  <script src="game.js?v=6"></script>
+  <script src="game.js?v=7"></script>
 </body>
 </html>

@@ -1075,6 +1075,127 @@ body {
   border: 1.5px solid rgba(255, 255, 255, 0.65);
 }
 
+.dpad-classic-center {
+  display: none;
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  left: 40%;
+  top: 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe6f0 0%, #f0cbd9 100%);
+  border: 2px solid #ffffff;
+  pointer-events: none;
+}
+
+/* Classic D-Pad Mode */
+.joystick-pad.mode-dpad .joystick-ring,
+.joystick-pad.mode-dpad .joystick-glow,
+.joystick-pad.mode-dpad .joystick-knob {
+  display: none;
+}
+
+.joystick-pad.mode-dpad .dpad-classic-center {
+  display: block;
+}
+
+.joystick-pad.mode-dpad .joy-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff9f5;
+  color: var(--cocoa);
+  font-size: 23px;
+  font-weight: 900;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #d5b4c4;
+  transition: background 0.06s ease, transform 0.06s ease, color 0.06s ease;
+}
+
+.joystick-pad.mode-dpad .joy-up {
+  width: 38%;
+  height: 39%;
+  left: 31%;
+  top: 2%;
+  transform: none;
+}
+.joystick-pad.mode-dpad .joy-down {
+  width: 38%;
+  height: 39%;
+  left: 31%;
+  bottom: 2%;
+  top: auto;
+  transform: none;
+}
+.joystick-pad.mode-dpad .joy-left {
+  width: 39%;
+  height: 38%;
+  top: 31%;
+  left: 2%;
+  transform: none;
+}
+.joystick-pad.mode-dpad .joy-right {
+  width: 39%;
+  height: 38%;
+  top: 31%;
+  right: 2%;
+  left: auto;
+  transform: none;
+}
+
+.joystick-pad.mode-dpad .joy-mark.active {
+  background: var(--pink-deep);
+  color: #ffffff;
+  text-shadow: none;
+  box-shadow: 0 1px 0 #b82f5c;
+  transform: translateY(2px);
+}
+
+/* Mode Switch Pill under Fire Button */
+.mode-switch-pill {
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  color: var(--cocoa);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  box-shadow: 0 2px 0 rgba(122, 62, 92, 0.14);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mode-switch-pill:active {
+  transform: translateY(1px);
+}
+
+/* Mode Toggle inside Pause Menu */
+.mode-toggle-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--pink-soft);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.mode-opt {
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--cocoa-soft);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+
+.mode-opt.active {
+  background: #ffffff;
+  color: var(--pink-deep);
+  box-shadow: 0 2px 6px rgba(122, 62, 92, 0.12);
+}
+
 /* Right Fire Area */
 .fire-area {
   display: flex;
@@ -1248,6 +1369,8 @@ body {
   .controls-deck { height: 168px; padding: 6px 10px; }
   .joystick-pad { width: 148px; height: 148px; }
   .joy-mark { font-size: 14px; }
+  .joystick-pad.mode-dpad .joy-mark { font-size: 20px; }
+  .mode-switch-pill { font-size: 10px; padding: 3px 8px; }
   .fire-btn { width: 96px; height: 96px; font-size: 18px; }
   .control-hint { display: none; }
 }
