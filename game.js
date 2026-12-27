@@ -1901,10 +1901,20 @@
     // Hide the iPhone "Add to Home Screen" guide button when already running as a standalone App
     var isStandalone = (window.navigator && window.navigator.standalone === true) ||
       (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-    if (isStandalone && dom['btn-open-ios']) {
-      dom['btn-open-ios'].style.display = 'none';
-      if (dom['btn-open-stages']) {
-        dom['btn-open-stages'].style.gridColumn = '1 / -1';
+    if (isStandalone) {
+      document.documentElement.classList.add('is-standalone');
+      var shell = document.querySelector('.console-shell');
+      if (shell && window.screen && window.screen.height >= 812 && Math.abs(window.screen.height - window.innerHeight) <= 4) {
+        var padTop = parseFloat(window.getComputedStyle(shell).paddingTop) || 0;
+        if (padTop < 36) {
+          shell.style.paddingTop = '58px';
+        }
+      }
+      if (dom['btn-open-ios']) {
+        dom['btn-open-ios'].style.display = 'none';
+        if (dom['btn-open-stages']) {
+          dom['btn-open-stages'].style.gridColumn = '1 / -1';
+        }
       }
     }
     updateMuteButton();

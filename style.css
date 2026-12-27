@@ -21,11 +21,22 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
+html {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100dvh;
+  height: 100%;
+  background: #ffd6e7;
+  overflow: hidden;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
   background: linear-gradient(155deg, #ffd6e7 0%, #fff1e6 48%, #c9f5ea 100%);
@@ -38,16 +49,18 @@ html, body {
 
 /* Handheld Console Shell */
 .console-shell {
+  position: fixed;
+  inset: 0;
   width: 100%;
   max-width: 480px;
-  height: 100dvh;
+  height: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  padding-top: max(6px, env(safe-area-inset-top));
-  padding-bottom: max(8px, env(safe-area-inset-bottom));
-  padding-left: max(10px, env(safe-area-inset-left));
-  padding-right: max(10px, env(safe-area-inset-right));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  padding-left: max(10px, env(safe-area-inset-left, 0px));
+  padding-right: max(10px, env(safe-area-inset-right, 0px));
   gap: 8px;
 }
 
@@ -602,7 +615,7 @@ html, body {
 .modal-card {
   width: 100%;
   max-width: 400px;
-  max-height: 82dvh;
+  max-height: 82%;
   background: var(--cream);
   border: 3px solid #ffffff;
   border-radius: 24px;
@@ -739,7 +752,7 @@ html, body {
 /* Bottom Controller Deck */
 .controls-deck {
   flex-shrink: 0;
-  height: clamp(176px, 28dvh, 232px);
+  height: clamp(176px, 27%, 228px);
   display: flex;
   align-items: center;
   justify-content: space-between;

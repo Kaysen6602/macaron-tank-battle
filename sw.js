@@ -1,12 +1,12 @@
 /* 马卡龙坦克大战 — Simple Network-First Service Worker */
-var CACHE_NAME = 'macaron-tank-v2';
+var CACHE_NAME = 'macaron-tank-v3';
 var ASSETS = [
   './',
   './index.html',
-  './style.css?v=2',
+  './style.css?v=3',
   './audio.js',
   './levels.js',
-  './game.js?v=2',
+  './game.js?v=3',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
