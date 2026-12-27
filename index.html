@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <main class="console-shell" aria-label="马卡龙坦克大战掌机">
@@ -58,7 +58,24 @@
             <button type="button" class="diff-btn" data-diff="hard">困难</button>
             <button type="button" class="diff-btn" data-diff="master">地狱</button>
           </div>
-          <div id="diff-desc" class="diff-desc">🍬 3条命 · 经典节奏 · 均衡挑战</div>
+          <div id="diff-desc" class="diff-desc">🍬 经典节奏 · 均衡挑战 · 原汁原味</div>
+        </div>
+
+        <div class="lives-block">
+          <div class="lives-row">
+            <span class="lives-title">❤️ 初始生命</span>
+            <div class="lives-stepper">
+              <button id="btn-lives-dec" type="button" class="step-btn" aria-label="减少生命">−</button>
+              <strong id="lives-value" class="lives-value">3</strong>
+              <button id="btn-lives-inc" type="button" class="step-btn" aria-label="增加生命">+</button>
+            </div>
+          </div>
+          <div id="lives-presets" class="lives-presets" role="group" aria-label="快速选择生命值">
+            <button type="button" class="preset-btn selected" data-lives="3">3条</button>
+            <button type="button" class="preset-btn" data-lives="5">5条</button>
+            <button type="button" class="preset-btn" data-lives="10">10条</button>
+            <button type="button" class="preset-btn" data-lives="30">30条</button>
+          </div>
         </div>
 
         <div class="btn-stack">
@@ -284,32 +301,55 @@
     </div>
   </div>
 
-  <!-- iPhone Add to Home Screen Modal -->
-  <div id="modal-ios" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="添加到iPhone主屏幕">
+  <!-- Add to Home Screen Modal (iPhone & Android) -->
+  <div id="modal-ios" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="添加到手机桌面">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>📱 iPhone 添加到桌面</h2>
+        <h2>📱 添加到手机桌面</h2>
         <button id="btn-close-ios" type="button" class="icon-btn" aria-label="关闭">✕</button>
       </div>
-      <div class="ios-steps">
-        <div class="ios-step">
-          <span class="ios-step-num">1</span>
-          <div>用苹果手机自带的 <strong>Safari 浏览器</strong> 打开本游戏网址。</div>
+      <div class="install-tabs" role="tablist" aria-label="选择手机类型">
+        <button id="tab-install-ios" type="button" class="install-tab active" data-install-tab="ios" role="tab" aria-selected="true">🍎 苹果 iPhone</button>
+        <button id="tab-install-android" type="button" class="install-tab" data-install-tab="android" role="tab" aria-selected="false">🤖 安卓手机</button>
+      </div>
+      <div id="panel-install-ios" class="install-panel active" role="tabpanel">
+        <div class="ios-steps">
+          <div class="ios-step">
+            <span class="ios-step-num">1</span>
+            <div>用苹果手机自带的 <strong>Safari 浏览器</strong> 打开本游戏网址。</div>
+          </div>
+          <div class="ios-step">
+            <span class="ios-step-num">2</span>
+            <div>点击底部工具栏中间的 <strong>分享按钮</strong>（方框带向上箭头）。</div>
+          </div>
+          <div class="ios-step">
+            <span class="ios-step-num">3</span>
+            <div>下滑选择 <strong>“添加到主屏幕”</strong>，点击右上角 <strong>添加</strong>，就能像原生 App 一样全屏畅玩！</div>
+          </div>
         </div>
-        <div class="ios-step">
-          <span class="ios-step-num">2</span>
-          <div>点击底部工具栏中间的 <strong>分享按钮</strong>（方框带向上箭头）。</div>
-        </div>
-        <div class="ios-step">
-          <span class="ios-step-num">3</span>
-          <div>下滑选择 <strong>“添加到主屏幕”</strong>，点击右上角 <strong>添加</strong>，就能像原生 App 一样全屏畅玩！</div>
+      </div>
+      <div id="panel-install-android" class="install-panel" role="tabpanel">
+        <button id="btn-android-install" type="button" class="btn-primary android-install-btn" style="display:none;">⚡ 一键安装到桌面</button>
+        <div class="ios-steps">
+          <div class="ios-step">
+            <span class="ios-step-num">1</span>
+            <div>用 <strong>Chrome、Edge 或手机自带浏览器</strong> 打开本游戏网址（如在微信中打开，请先点右上角 <strong>···</strong> 选择 <strong>「在浏览器打开」</strong>）。</div>
+          </div>
+          <div class="ios-step">
+            <span class="ios-step-num">2</span>
+            <div>点击浏览器右上角或底部的 <strong>菜单按钮</strong>（<strong>⋮</strong> 或 <strong>≡</strong>）。</div>
+          </div>
+          <div class="ios-step">
+            <span class="ios-step-num">3</span>
+            <div>选择 <strong>“添加到主屏幕”</strong> 或 <strong>“安装应用”</strong>，点击 <strong>添加 / 安装</strong>，即可从桌面像原生 App 一样全屏畅玩！</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script src="audio.js?v=4"></script>
-  <script src="levels.js"></script>
-  <script src="game.js?v=5"></script>
+  <script src="levels.js?v=6"></script>
+  <script src="game.js?v=6"></script>
 </body>
 </html>

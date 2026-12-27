@@ -19,6 +19,7 @@
   var STORAGE_UNLOCK = 'macaron_tank_max_unlocked';
   var STORAGE_DIFF = 'macaron_tank_difficulty';
   var STORAGE_FREE = 'macaron_tank_unlock_all';
+  var STORAGE_LIVES = 'macaron_tank_initial_lives';
 
   var DIRS = {
     up: { dx: 0, dy: -1, angle: 0 },
@@ -106,6 +107,14 @@
   var unlockAll = readStr(STORAGE_FREE, '0') === '1';
   var selectedDiff = readStr(STORAGE_DIFF, 'normal');
   if (!DIFFICULTIES[selectedDiff]) selectedDiff = 'normal';
+  var initialLives = clampLives(readInt(STORAGE_LIVES, 3));
+  var deferredInstallPrompt = null;
+
+  function clampLives(val) {
+    var n = parseInt(val, 10);
+    if (isNaN(n)) return 3;
+    return Math.max(1, Math.min(99, n));
+  }
 
   function readStr(key, fallback) {
     try {
@@ -138,7 +147,7 @@
     stage: 1,
     difficulty: selectedDiff,
     score: 0,
-    lives: 3,
+    lives: initialLives,
     playerTier: 0,
     grid: [],
     waveQueue: [],
@@ -196,6 +205,9 @@
       'gameover-highscore', 'gameover-newbest', 'btn-retry', 'btn-gameover-home',
       'modal-stages', 'stages-grid', 'toggle-unlock-all', 'btn-close-stages',
       'modal-ios', 'btn-close-ios',
+      'btn-lives-dec', 'btn-lives-inc', 'lives-value', 'lives-presets',
+      'tab-install-ios', 'tab-install-android', 'panel-install-ios',
+      'panel-install-android', 'btn-android-install',
       'dpad', 'dpad-up', 'dpad-down', 'dpad-left', 'dpad-right',
       'joystick-knob', 'joystick-glow', 'btn-fire'
     ];
@@ -308,10 +320,47 @@
     updateDifficultyUI();
   }
 
+  function updateLivesUI() {
+    if (dom['lives-value']) dom['lives-value'].textContent = String(initialLives);
+    if (dom['btn-lives-dec']) dom['btn-lives-dec'].disabled = initialLives <= 1;
+    if (dom['btn-lives-inc']) dom['btn-lives-inc'].disabled = initialLives >= 99;
+    if (dom['lives-presets']) {
+      var btns = dom['lives-presets'].querySelectorAll('[data-lives]');
+      for (var i = 0; i < btns.length; i++) {
+        var val = parseInt(btns[i].getAttribute('data-lives'), 10);
+        if (val === initialLives) btns[i].classList.add('selected');
+        else btns[i].classList.remove('selected');
+      }
+    }
+  }
+
+  function setInitialLives(val) {
+    initialLives = clampLives(val);
+    writeStr(STORAGE_LIVES, initialLives);
+    updateLivesUI();
+    if (state.status === 'title') {
+      state.lives = initialLives;
+      updateHud();
+    }
+  }
+
+  function setInstallTab(platform) {
+    var isAndroid = platform === 'android';
+    if (dom['tab-install-ios']) {
+      dom['tab-install-ios'].classList.toggle('active', !isAndroid);
+      dom['tab-install-ios'].setAttribute('aria-selected', isAndroid ? 'false' : 'true');
+    }
+    if (dom['tab-install-android']) {
+      dom['tab-install-android'].classList.toggle('active', isAndroid);
+      dom['tab-install-android'].setAttribute('aria-selected', isAndroid ? 'true' : 'false');
+    }
+    if (dom['panel-install-ios']) dom['panel-install-ios'].classList.toggle('active', !isAndroid);
+    if (dom['panel-install-android']) dom['panel-install-android'].classList.toggle('active', isAndroid);
+  }
+
   function startNewRun(stageNum) {
-    var diff = DIFFICULTIES[state.difficulty];
     state.score = 0;
-    state.lives = diff.playerLives;
+    state.lives = initialLives;
     state.playerTier = 0;
     state.newBest = false;
     startStage(stageNum || 1);
@@ -1918,10 +1967,75 @@
       renderStageModal();
     });
 
+    dom['btn-lives-dec'].addEventListener('click', function () {
+      AudioFX.unlock();
+      AudioFX.click();
+      setInitialLives(initialLives - 1);
+    });
+
+    dom['btn-lives-inc'].addEventListener('click', function () {
+      AudioFX.unlock();
+      AudioFX.click();
+      setInitialLives(initialLives + 1);
+    });
+
+    if (dom['lives-presets']) {
+      var presetBtns = dom['lives-presets'].querySelectorAll('[data-lives]');
+      for (var pi = 0; pi < presetBtns.length; pi++) {
+        presetBtns[pi].addEventListener('click', function () {
+          AudioFX.unlock();
+          AudioFX.click();
+          setInitialLives(parseInt(this.getAttribute('data-lives'), 10));
+        });
+      }
+    }
+
     dom['btn-open-ios'].addEventListener('click', function () {
       AudioFX.unlock();
       AudioFX.click();
+      var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+      setInstallTab(/Android/i.test(ua) ? 'android' : 'ios');
       dom['modal-ios'].classList.add('active');
+    });
+
+    dom['tab-install-ios'].addEventListener('click', function () {
+      AudioFX.click();
+      setInstallTab('ios');
+    });
+
+    dom['tab-install-android'].addEventListener('click', function () {
+      AudioFX.click();
+      setInstallTab('android');
+    });
+
+    if (dom['btn-android-install']) {
+      dom['btn-android-install'].addEventListener('click', function () {
+        AudioFX.click();
+        if (!deferredInstallPrompt) return;
+        var promptEvt = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        dom['btn-android-install'].style.display = 'none';
+        try {
+          promptEvt.prompt();
+        } catch (e) {
+          // ignore
+        }
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (dom['btn-android-install']) {
+        dom['btn-android-install'].style.display = 'block';
+      }
+    });
+
+    window.addEventListener('appinstalled', function () {
+      deferredInstallPrompt = null;
+      if (dom['btn-android-install']) {
+        dom['btn-android-install'].style.display = 'none';
+      }
     });
 
     dom['btn-close-ios'].addEventListener('click', function () {
@@ -1975,8 +2089,7 @@
     dom['btn-retry'].addEventListener('click', function () {
       AudioFX.unlock();
       AudioFX.click();
-      var diff = DIFFICULTIES[state.difficulty];
-      if (state.lives <= 0) state.lives = diff.playerLives;
+      if (state.lives <= 0) state.lives = initialLives;
       state.newBest = false;
       startStage(state.stage);
     });
@@ -2016,6 +2129,7 @@
     }
     updateMuteButton();
     updateDifficultyUI();
+    updateLivesUI();
     updateHud();
     bindControls();
     bindUI();
@@ -2037,6 +2151,7 @@
       startNewRun(stageNum);
     },
     setDifficulty: setDifficulty,
+    setInitialLives: setInitialLives,
     getState: function () {
       return {
         status: state.status,
@@ -2045,6 +2160,7 @@
         score: state.score,
         highScore: highScore,
         lives: state.lives,
+        initialLives: initialLives,
         playerTier: state.playerTier,
         enemiesRemaining: state.waveQueue.length + state.activeSpawns.length + state.enemies.length,
         baseAlive: state.baseAlive,

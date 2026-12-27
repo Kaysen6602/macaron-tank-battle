@@ -333,6 +333,103 @@ body {
   min-height: 16px;
 }
 
+/* Starting Lives Selector */
+.lives-block {
+  width: 100%;
+  max-width: 310px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px solid #ffffff;
+  border-radius: 14px;
+  padding: 6px 10px;
+  box-shadow: 0 3px 10px rgba(122, 62, 92, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lives-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lives-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cocoa);
+}
+
+.lives-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  border: 2px solid #ffffff;
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(122, 62, 92, 0.14);
+  padding: 0;
+}
+
+.step-btn:active {
+  transform: translateY(1px);
+}
+
+.step-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.lives-value {
+  min-width: 28px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--pink-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.lives-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.preset-btn {
+  border: 1.5px solid #ffffff;
+  background: rgba(255, 249, 245, 0.92);
+  color: var(--cocoa-soft);
+  border-radius: 9px;
+  padding: 3px 2px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(122, 62, 92, 0.10);
+}
+
+.preset-btn.selected {
+  background: var(--pink-mid);
+  border-color: var(--pink-deep);
+  color: #ffffff;
+}
+
+.preset-btn:active {
+  transform: translateY(1px);
+}
+
 /* Buttons */
 .btn-stack {
   width: 100%;
@@ -821,6 +918,49 @@ body {
   flex-shrink: 0;
 }
 
+/* Install Guide Tabs (iPhone & Android) */
+.install-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--pink-soft);
+  padding: 4px;
+  border-radius: 14px;
+}
+
+.install-tab {
+  border: 0;
+  background: transparent;
+  color: var(--cocoa-soft);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 7px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.install-tab.active {
+  background: #ffffff;
+  color: var(--pink-deep);
+  box-shadow: 0 2px 8px rgba(122, 62, 92, 0.12);
+}
+
+.install-panel {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.install-panel.active {
+  display: flex;
+}
+
+.android-install-btn {
+  padding: 9px 14px;
+  font-size: 14px;
+}
+
 /* Bottom Controller Deck */
 .controls-deck {
   flex-shrink: 0;
@@ -1099,8 +1239,11 @@ body {
 @media (max-height: 700px) {
   .console-shell { gap: 5px; }
   .hud-bar { padding: 4px 6px; }
-  .hero-badge { width: 46px; height: 46px; }
-  .game-title { font-size: 22px; }
+  .title-overlay { gap: 5px; padding: 8px 12px; }
+  .hero-badge { width: 40px; height: 40px; }
+  .game-title { font-size: 20px; }
+  .lives-block { padding: 4px 8px; gap: 3px; }
+  .step-btn { width: 24px; height: 24px; font-size: 14px; }
   .dragon-svg { width: 74px; height: 64px; }
   .controls-deck { height: 168px; padding: 6px 10px; }
   .joystick-pad { width: 148px; height: 148px; }
