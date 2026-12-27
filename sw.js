@@ -1,0 +1,55 @@
+/* 马卡龙坦克大战 — Simple Network-First Service Worker */
+var CACHE_NAME = 'macaron-tank-v1';
+var ASSETS = [
+  './',
+  './index.html',
+  './style.css',
+  './audio.js',
+  './levels.js',
+  './game.js',
+  './manifest.json',
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
+];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.addAll(ASSETS);
+    }).catch(function () {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(
+        keys.filter(function (k) { return k !== CACHE_NAME; })
+            .map(function (k) { return caches.delete(k); })
+      );
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    fetch(event.request).then(function (res) {
+      if (res && res.status === 200 && event.request.url.startsWith(self.location.origin)) {
+        var copy = res.clone();
+        caches.open(CACHE_NAME).then(function (cache) {
+          cache.put(event.request, copy);
+        }).catch(function () {});
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(event.request).then(function (cached) {
+        return cached || caches.match('./index.html');
+      });
+    })
+  );
+});

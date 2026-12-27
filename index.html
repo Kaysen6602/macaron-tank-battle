@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="马卡龙坦克大战">
+  <meta name="theme-color" content="#ffd6e7">
+  <title>马卡龙坦克大战</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="console-shell" aria-label="马卡龙坦克大战掌机">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="hud-group">
+        <span id="hud-stage" class="hud-pill hud-stage">第1关</span>
+        <span id="hud-diff" class="hud-pill hud-diff" data-diff="normal">普通</span>
+        <span class="hud-stat" title="剩余敌人">👾<span id="hud-enemies">0</span></span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-stat" title="生命">❤️<span id="hud-lives">×3</span></span>
+        <span id="hud-stars" class="hud-stat hud-stars" title="火力等级">·</span>
+        <span id="hud-score" class="hud-score" title="分数">0</span>
+        <button id="btn-mute" type="button" class="icon-btn" aria-label="静音">🔊</button>
+        <button id="btn-pause" type="button" class="icon-btn" aria-label="暂停">⏸</button>
+      </div>
+    </header>
+
+    <!-- Game Screen -->
+    <section class="screen-frame">
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="416" height="416"></canvas>
+      </div>
+
+      <div id="toast-banner" class="toast-banner" aria-live="polite"></div>
+
+      <!-- Title Overlay -->
+      <div id="screen-title" class="overlay title-overlay active">
+        <div>
+          <div class="hero-badge">
+            <img src="icons/icon.svg" alt="马卡龙坦克徽章">
+          </div>
+          <h1 class="game-title">马卡龙坦克大战</h1>
+          <div class="high-score-tag">🏆 最高分 <strong id="title-high-score">0</strong></div>
+        </div>
+
+        <div class="diff-block">
+          <div class="diff-label">选择难度</div>
+          <div id="diff-selector" class="diff-selector" role="group" aria-label="难度选择">
+            <button type="button" class="diff-btn" data-diff="easy">轻松</button>
+            <button type="button" class="diff-btn selected" data-diff="normal">普通</button>
+            <button type="button" class="diff-btn" data-diff="hard">困难</button>
+            <button type="button" class="diff-btn" data-diff="master">地狱</button>
+          </div>
+          <div id="diff-desc" class="diff-desc">🍬 3条命 · 经典节奏 · 均衡挑战</div>
+        </div>
+
+        <div class="btn-stack">
+          <button id="btn-start" type="button" class="btn-primary">开始游戏</button>
+          <div class="btn-row">
+            <button id="btn-open-stages" type="button" class="btn-secondary btn-mint">选关 (20关)</button>
+            <button id="btn-open-ios" type="button" class="btn-secondary">📱 装到桌面</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Intro Overlay -->
+      <div id="screen-intro" class="overlay intro-overlay">
+        <div class="intro-chip">准备出击</div>
+        <div id="intro-stage-num" class="intro-num">第 1 关</div>
+        <div id="intro-stage-name" class="intro-name">草莓初遇</div>
+      </div>
+
+      <!-- Victory Overlay -->
+      <div id="screen-victory" class="overlay victory-overlay">
+        <div id="victory-confetti" class="confetti-layer"></div>
+        <div class="victory-content">
+          <div class="victory-trophy">🏆🧁</div>
+          <h2 class="victory-headline">马卡龙又赢了！</h2>
+          <div id="victory-subtitle" class="victory-subtitle">第 1 关 通关！</div>
+          <div class="tally-card">
+            <div id="victory-tally"></div>
+            <div class="tally-summary">
+              <span>过关奖励 <strong id="victory-bonus">+0</strong></span>
+              <span>总分 <strong id="victory-total-score">0</strong></span>
+            </div>
+          </div>
+          <div class="btn-stack">
+            <button id="btn-next-stage" type="button" class="btn-primary">下一关 →</button>
+            <button id="btn-victory-home" type="button" class="btn-secondary">返回主页</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="screen-pause" class="overlay">
+        <div class="panel-card">
+          <h2 class="panel-title">游戏暂停</h2>
+          <p class="panel-sub">休息一下，马卡龙随时准备再战！</p>
+          <button id="btn-resume" type="button" class="btn-primary">继续游戏</button>
+          <div class="btn-row">
+            <button id="btn-restart" type="button" class="btn-secondary btn-mint">重玩本关</button>
+            <button id="btn-pause-stages" type="button" class="btn-secondary">选关</button>
+          </div>
+          <button id="btn-pause-home" type="button" class="btn-secondary">返回主页</button>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="screen-gameover" class="overlay">
+        <div class="panel-card">
+          <h2 class="panel-title">惜败啦</h2>
+          <p id="gameover-reason" class="panel-sub">生命耗尽</p>
+          <div class="score-box">
+            <div>本局得分<strong id="gameover-score">0</strong></div>
+            <div>历史最高<strong id="gameover-highscore">0</strong></div>
+          </div>
+          <div id="gameover-newbest" class="newbest-badge">🎉 新纪录！</div>
+          <button id="btn-retry" type="button" class="btn-primary">再试本关</button>
+          <button id="btn-gameover-home" type="button" class="btn-secondary">返回主页</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Handheld Controls -->
+    <footer class="controls-deck" aria-label="游戏手柄">
+      <div id="dpad" class="dpad" role="application" aria-label="方向键">
+        <div id="dpad-up" class="dpad-btn dpad-up">▲</div>
+        <div id="dpad-down" class="dpad-btn dpad-down">▼</div>
+        <div id="dpad-left" class="dpad-btn dpad-left">◀</div>
+        <div id="dpad-right" class="dpad-btn dpad-right">▶</div>
+        <div class="dpad-center"></div>
+      </div>
+
+      <div class="fire-area">
+        <button id="btn-fire" type="button" class="fire-btn" aria-label="开火">
+          开火
+          <small>FIRE</small>
+        </button>
+        <div class="control-hint">长按连发 · 滑动换向</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Stage Select Modal -->
+  <div id="modal-stages" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="选择关卡">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>选择关卡 (共20关)</h2>
+        <button id="btn-close-stages" type="button" class="icon-btn" aria-label="关闭">✕</button>
+      </div>
+      <label class="toggle-row">
+        <span>全部关卡自由试玩</span>
+        <input id="toggle-unlock-all" type="checkbox">
+      </label>
+      <div id="stages-grid" class="stages-grid"></div>
+    </div>
+  </div>
+
+  <!-- iPhone Add to Home Screen Modal -->
+  <div id="modal-ios" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="添加到iPhone主屏幕">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>📱 iPhone 添加到桌面</h2>
+        <button id="btn-close-ios" type="button" class="icon-btn" aria-label="关闭">✕</button>
+      </div>
+      <div class="ios-steps">
+        <div class="ios-step">
+          <span class="ios-step-num">1</span>
+          <div>用苹果手机自带的 <strong>Safari 浏览器</strong> 打开本游戏网址。</div>
+        </div>
+        <div class="ios-step">
+          <span class="ios-step-num">2</span>
+          <div>点击底部工具栏中间的 <strong>分享按钮</strong>（方框带向上箭头）。</div>
+        </div>
+        <div class="ios-step">
+          <span class="ios-step-num">3</span>
+          <div>下滑选择 <strong>“添加到主屏幕”</strong>，点击右上角 <strong>添加</strong>，就能像原生 App 一样全屏畅玩！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
